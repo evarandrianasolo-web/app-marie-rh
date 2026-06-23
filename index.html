@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marie Fontaine RH — Recrutement & Missions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:           #F2EDE5;
+      --surface:      #FFFFFF;
+      --surface2:     #F7F3EE;
+      --surface3:     #EDE8E0;
+      --gold:         #8A5D1C;
+      --gold-bright:  #A57228;
+      --gold-dim:     rgba(138,93,28,0.07);
+      --gold-border:  rgba(138,93,28,0.18);
+      --gold-glow:    0 0 40px rgba(138,93,28,0.06);
+      --text:         #1B1713;
+      --text-mid:     #4E4840;
+      --text-muted:   #9A9088;
+      --green:        #166534;
+      --green-dim:    rgba(22,163,74,0.08);
+      --red:          #991B1B;
+      --red-dim:      rgba(220,38,38,0.08);
+      --amber:        #92400E;
+      --amber-dim:    rgba(180,83,9,0.08);
+      --border:       rgba(0,0,0,0.07);
+      --border-mid:   rgba(0,0,0,0.12);
+      --shadow-md:    0 4px 20px rgba(0,0,0,0.08);
+      --shadow-lg:    0 16px 48px rgba(0,0,0,0.14);
+      --f-display:    'Cormorant Garamond', Georgia, serif;
+      --f-body:       'DM Sans', system-ui, sans-serif;
+      --f-mono:       'JetBrains Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--f-body);
+      background: var(--bg);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      color: var(--text);
+    }
+
+    /* ── HEADER — always dark ── */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      height: 68px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 48px;
+      background: rgba(14,12,10,0.96);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .logo { display: flex; align-items: center; gap: 14px; cursor: pointer; }
+
+    .logo-monogram {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      border: 1px solid rgba(201,169,110,0.25);
+      background: rgba(201,169,110,0.10);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--f-display);
+      font-size: 0.88rem; font-weight: 500;
+      color: #C9A96E; letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+
+    .logo-text { display: flex; flex-direction: column; gap: 1px; }
+    .logo-name { font-family: var(--f-display); font-size: 1rem; font-weight: 500; color: #EDE8DF; letter-spacing: 0.02em; }
+    .logo-sub  { font-size: 0.68rem; color: rgba(237,232,223,0.35); letter-spacing: 0.14em; text-transform: uppercase; }
+
+    .header-nav { display: flex; align-items: center; gap: 4px; }
+
+    .nav-btn {
+      background: none; border: none;
+      color: rgba(237,232,223,0.45); font-family: var(--f-body);
+      font-size: 0.82rem; font-weight: 400; letter-spacing: 0.02em;
+      padding: 8px 16px; border-radius: 8px;
+      cursor: pointer; transition: color 0.2s, background 0.2s;
+    }
+    .nav-btn:hover { color: #EDE8DF; background: rgba(255,255,255,0.05); }
+    .nav-btn.active { color: #EDE8DF; }
+
+    .admin-btn {
+      background: rgba(201,169,110,0.10);
+      border: 1px solid rgba(201,169,110,0.25);
+      color: #C9A96E; font-family: var(--f-body);
+      font-size: 0.74rem; font-weight: 500;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 8px 18px; border-radius: 8px;
+      cursor: pointer; transition: all 0.2s; margin-left: 8px;
+    }
+    .admin-btn:hover { background: rgba(201,169,110,0.18); color: #E0C38A; }
+
+    /* ── VIEWS ── */
+    .view { display: none; flex: 1; flex-direction: column; }
+    .view.active { display: flex; }
+
+    /* ── HERO — stays dark ── */
+    .missions-hero {
+      position: relative; overflow: hidden;
+      padding: 80px 48px 68px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      background:
+        radial-gradient(ellipse 120% 80% at 50% -20%, rgba(201,169,110,0.12) 0%, transparent 65%),
+        #1E1A12;
+    }
+
+    .hero-inner { max-width: 580px; position: relative; z-index: 2; }
+
+    .hero-eyebrow {
+      font-size: 0.7rem; font-weight: 500;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: #C9A96E; margin-bottom: 22px;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .hero-eyebrow::before {
+      content: ''; display: block;
+      width: 28px; height: 1px;
+      background: #C9A96E; opacity: 0.5;
+    }
+
+    .hero-title {
+      font-family: var(--f-display);
+      font-size: clamp(2.8rem, 5.5vw, 4.8rem);
+      font-weight: 300; line-height: 1.05;
+      color: #EDE8DF; margin-bottom: 22px;
+      letter-spacing: -0.01em;
+    }
+    .hero-title em { font-style: italic; color: #C9A96E; }
+
+    .hero-sub {
+      font-size: 0.93rem; color: rgba(237,232,223,0.5);
+      line-height: 1.75; margin-bottom: 32px;
+      max-width: 440px; font-weight: 300;
+    }
+
+    .hero-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip {
+      padding: 5px 14px; border-radius: 20px;
+      font-size: 0.73rem; font-weight: 400;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.10);
+      color: rgba(237,232,223,0.6); letter-spacing: 0.02em;
+    }
+
+    .hero-watermark {
+      position: absolute; right: -10px; top: -30px;
+      font-family: var(--f-display);
+      font-size: clamp(100px, 16vw, 200px);
+      font-weight: 700; color: rgba(201,169,110,0.04);
+      line-height: 1; user-select: none; pointer-events: none;
+      z-index: 1; letter-spacing: -0.04em;
+    }
+
+    /* ── MISSIONS MAIN ── */
+    .missions-main {
+      max-width: 1200px; margin: 0 auto; width: 100%;
+      padding: 44px 48px 80px;
+    }
+
+    /* ── FILTER BAR ── */
+    .filter-bar {
+      display: flex; gap: 0; margin-bottom: 36px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 4px; width: fit-content;
+    }
+
+    .filter-btn {
+      padding: 7px 20px; border-radius: 7px; border: none;
+      background: none; font-family: var(--f-body);
+      font-size: 0.8rem; font-weight: 400; color: var(--text-muted);
+      cursor: pointer; transition: all 0.2s;
+    }
+    .filter-btn:hover { color: var(--text); }
+    .filter-btn.on {
+      background: var(--surface3); color: var(--text);
+      border: 1px solid var(--border-mid);
+    }
+
+    /* ── MISSIONS GRID ── */
+    .missions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 20px;
+    }
+
+    /* ── MISSION CARD ── */
+    @keyframes cardReveal {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .mission-card {
+      background: var(--surface);
+      border-radius: 16px; border: 1px solid var(--border);
+      padding: 28px; cursor: default;
+      transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+      display: flex; flex-direction: column;
+      opacity: 0; animation: cardReveal 0.5s ease forwards;
+    }
+    .mission-card:nth-child(1) { animation-delay: 0.05s; }
+    .mission-card:nth-child(2) { animation-delay: 0.12s; }
+    .mission-card:nth-child(3) { animation-delay: 0.19s; }
+    .mission-card:nth-child(4) { animation-delay: 0.26s; }
+    .mission-card:nth-child(5) { animation-delay: 0.33s; }
+    .mission-card:nth-child(6) { animation-delay: 0.40s; }
+
+    .mission-card:hover {
+      border-color: var(--gold-border);
+      box-shadow: var(--gold-glow), 0 8px 32px rgba(0,0,0,0.3);
+      transform: translateY(-3px);
+    }
+
+    .mission-header { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 18px; }
+
+    .mission-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+
+    .mission-title {
+      font-family: var(--f-display);
+      font-size: 1.15rem; font-weight: 500;
+      color: var(--text); margin-bottom: 3px;
+      letter-spacing: 0.01em; line-height: 1.3;
+    }
+    .mission-client { font-size: 0.77rem; color: var(--text-muted); }
+
+    .mission-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+    .tag {
+      padding: 3px 10px; border-radius: 5px;
+      font-size: 0.68rem; font-weight: 500;
+      letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    .tag-cdi  { background: rgba(22,163,74,0.08);   color: #166534; border: 1px solid rgba(22,163,74,0.20); }
+    .tag-cdd  { background: rgba(180,83,9,0.08);    color: #92400E; border: 1px solid rgba(180,83,9,0.20); }
+    .tag-free { background: rgba(124,58,237,0.08);  color: #5B21B6; border: 1px solid rgba(124,58,237,0.20); }
+    .tag-sec  { background: rgba(37,99,235,0.08);   color: #1E40AF; border: 1px solid rgba(37,99,235,0.20); }
+    .tag-ind  { background: rgba(220,38,38,0.08);   color: #991B1B; border: 1px solid rgba(220,38,38,0.20); }
+    .tag-num  { background: rgba(13,148,136,0.08);  color: #0F766E; border: 1px solid rgba(13,148,136,0.20); }
+
+    .mission-desc {
+      font-size: 0.85rem; color: var(--text-muted);
+      line-height: 1.72; margin-bottom: 16px; flex: 1; font-weight: 300;
+    }
+
+    .mission-meta { display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 16px; }
+    .meta-item { display: flex; gap: 5px; align-items: center; font-size: 0.77rem; color: var(--text-muted); }
+
+    .mission-skills { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 22px; }
+    .skill-tag {
+      padding: 3px 9px; border-radius: 5px; font-size: 0.7rem;
+      background: var(--surface2); color: var(--text-mid); border: 1px solid var(--border);
+    }
+
+    .mission-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      border-top: 1px solid var(--border); padding-top: 18px;
+    }
+    .candidats-count { font-size: 0.75rem; color: var(--text-muted); }
+
+    .postuler-btn {
+      background: var(--gold-dim); border: 1px solid var(--gold-border);
+      color: var(--gold); font-family: var(--f-body);
+      font-size: 0.76rem; font-weight: 500;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 9px 22px; border-radius: 8px;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .postuler-btn:hover {
+      background: rgba(201,169,110,0.16); color: var(--gold-bright);
+      box-shadow: 0 0 20px rgba(201,169,110,0.12);
+    }
+
+    /* ── VUE 2 — CANDIDATURE ── */
+    .cand-wrap { max-width: 700px; margin: 0 auto; width: 100%; padding: 48px 48px 80px; }
+
+    .back-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.72rem; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--text-muted);
+      background: none; border: none; cursor: pointer; padding: 0;
+      margin-bottom: 32px; font-family: var(--f-body); transition: color 0.2s;
+    }
+    .back-btn:hover { color: var(--gold); }
+
+    .cand-header {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 22px 26px; margin-bottom: 20px;
+      display: flex; gap: 16px; align-items: center;
+    }
+    .cand-header-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; flex-shrink: 0;
+      background: var(--surface2); border: 1px solid var(--border);
+    }
+    .cand-header-title { font-family: var(--f-display); font-size: 1.1rem; font-weight: 500; color: var(--text); }
+    .cand-header-sub { font-size: 0.78rem; color: var(--text-muted); margin-top: 3px; }
+
+    .form-card {
+      background: var(--surface); border-radius: 16px;
+      border: 1px solid var(--border); padding: 32px 36px;
+    }
+    .form-card-title { font-family: var(--f-display); font-size: 1.3rem; font-weight: 400; color: var(--text); margin-bottom: 3px; }
+    .form-card-sub { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 28px; }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .fg { display: flex; flex-direction: column; gap: 6px; }
+    .fg.full { grid-column: 1/-1; }
+
+    label {
+      font-size: 0.72rem; font-weight: 500;
+      letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-muted);
+    }
+    label span { color: var(--gold); }
+
+    input, select, textarea {
+      background: var(--surface2);
+      border: 1px solid var(--border-mid);
+      border-radius: 8px; padding: 10px 14px;
+      font-family: var(--f-body); font-size: 0.88rem;
+      color: var(--text); outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      -webkit-appearance: none;
+    }
+    input::placeholder, textarea::placeholder { color: var(--text-muted); opacity: 0.5; }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--gold-border);
+      box-shadow: 0 0 0 3px rgba(201,169,110,0.07);
+    }
+    select { cursor: pointer; }
+    textarea { resize: vertical; min-height: 130px; line-height: 1.6; }
+
+    .submit-btn {
+      width: 100%;
+      background: var(--gold-dim); border: 1px solid var(--gold-border);
+      border-radius: 10px; color: var(--gold); font-family: var(--f-body);
+      font-size: 0.8rem; font-weight: 500; letter-spacing: 0.09em;
+      text-transform: uppercase; padding: 14px 24px;
+      cursor: pointer; transition: all 0.25s;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      margin-top: 24px;
+    }
+    .submit-btn:hover {
+      background: rgba(201,169,110,0.16); color: var(--gold-bright);
+      box-shadow: 0 0 28px rgba(201,169,110,0.10);
+    }
+    .submit-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .spinner {
+      width: 16px; height: 16px;
+      border: 2px solid rgba(138,93,28,0.18); border-top-color: var(--gold);
+      border-radius: 50%; animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Result block */
+    .result-block {
+      display: none; background: var(--surface);
+      border-radius: 16px; border: 1px solid var(--border);
+      overflow: hidden; margin-top: 20px;
+    }
+    .result-block.show { display: block; animation: cardReveal 0.4s ease; }
+
+    .rb-head {
+      background: var(--surface2); border-bottom: 1px solid var(--border);
+      padding: 24px 28px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .rb-head h3 { font-family: var(--f-display); font-size: 1.2rem; font-weight: 500; color: var(--text); margin-bottom: 2px; }
+    .rb-head p  { font-size: 0.78rem; color: var(--text-muted); }
+
+    .score-circle {
+      width: 62px; height: 62px; border-radius: 50%;
+      border: 1px solid var(--gold-border); background: var(--gold-dim);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .score-num { font-family: var(--f-display); font-size: 1.35rem; font-weight: 600; color: var(--gold); line-height: 1; }
+    .score-lbl { font-size: 0.52rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; }
+
+    .rb-body { padding: 22px 28px; }
+    .rb-section { margin-bottom: 18px; }
+    .rb-section h4 {
+      font-size: 0.65rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.12em; color: var(--gold); margin-bottom: 8px; opacity: 0.75;
+    }
+    .rb-section p { font-size: 0.87rem; color: var(--text-mid); line-height: 1.68; }
+
+    .pt-list { display: flex; flex-direction: column; gap: 7px; }
+    .pt { display: flex; gap: 8px; align-items: flex-start; font-size: 0.85rem; }
+    .pt-ok   { color: #166534; }
+    .pt-warn { color: #92400E; }
+    .pt-bad  { color: #991B1B; }
+
+    .st-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 14px; border-radius: 20px;
+      font-size: 0.74rem; font-weight: 500; letter-spacing: 0.04em;
+    }
+    .st-go    { background: rgba(22,163,74,0.08);  color: #166534; border: 1px solid rgba(22,163,74,0.20); }
+    .st-maybe { background: rgba(180,83,9,0.08);   color: #92400E; border: 1px solid rgba(180,83,9,0.20); }
+    .st-no    { background: rgba(220,38,38,0.08);  color: #991B1B; border: 1px solid rgba(220,38,38,0.20); }
+
+    .rb-foot {
+      background: var(--surface2); border-top: 1px solid var(--border);
+      padding: 14px 28px; display: flex; align-items: center; justify-content: space-between;
+      font-size: 0.76rem; color: var(--text-muted);
+    }
+
+    .btn-sec {
+      background: var(--surface2); border: 1px solid var(--border-mid);
+      border-radius: 7px; padding: 7px 16px; font-family: var(--f-body);
+      font-size: 0.76rem; font-weight: 500; color: var(--text-mid);
+      cursor: pointer; transition: all 0.2s;
+    }
+    .btn-sec:hover { border-color: var(--gold-border); color: var(--gold); }
+
+
+    /* ── DASHBOARD ── */
+    .login-wrap { max-width: 420px; margin: 80px auto; width: 100%; padding: 0 24px; }
+    .login-card {
+      background: var(--surface); border-radius: 20px;
+      border: 1px solid var(--border); padding: 40px;
+      box-shadow: var(--shadow-lg);
+    }
+    .login-icon { font-size: 2rem; margin-bottom: 20px; }
+    .login-card h2 {
+      font-family: var(--f-display); font-size: 1.9rem; font-weight: 400;
+      color: var(--text); margin-bottom: 6px;
+    }
+    .login-card p { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 28px; line-height: 1.65; }
+    .pw-error { font-size: 0.78rem; color: var(--red); margin-top: 6px; display: none; }
+
+    .dash-wrap { max-width: 1200px; margin: 0 auto; width: 100%; padding: 40px 48px 80px; }
+
+    .dash-topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 36px; flex-wrap: wrap; gap: 14px;
+    }
+    .dash-topbar h2 {
+      font-family: var(--f-display); font-size: 2.2rem; font-weight: 300; color: var(--text);
+    }
+    .dash-topbar-sub { font-size: 0.8rem; color: var(--text-muted); margin-top: 3px; }
+    .dash-topbar-actions { display: flex; gap: 8px; }
+
+    .kpi-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin-bottom: 32px; }
+    .kpi {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 22px 24px;
+      transition: border-color 0.25s;
+    }
+    .kpi:hover { border-color: var(--gold-border); }
+    .kpi-val {
+      font-family: var(--f-display); font-size: 2.5rem; font-weight: 300;
+      color: var(--text); line-height: 1; margin-bottom: 6px; letter-spacing: -0.02em;
+    }
+    .kpi-lbl { font-size: 0.68rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.09em; }
+    .kpi-sub { font-size: 0.74rem; color: var(--gold); margin-top: 5px; font-weight: 500; }
+
+    .dash-grid { display: grid; grid-template-columns: 256px 1fr; gap: 14px; }
+
+    .missions-list-panel {
+      background: var(--surface); border-radius: 14px;
+      border: 1px solid var(--border); overflow: hidden;
+    }
+    .panel-title {
+      padding: 14px 18px; font-size: 0.65rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--text-muted); border-bottom: 1px solid var(--border);
+    }
+    .mission-list-item {
+      padding: 14px 18px; cursor: pointer; border-bottom: 1px solid var(--border);
+      transition: background 0.15s; display: flex; flex-direction: column; gap: 3px;
+    }
+    .mission-list-item:last-child { border-bottom: none; }
+    .mission-list-item:hover { background: rgba(255,255,255,0.02); }
+    .mission-list-item.sel { background: var(--gold-dim); border-left: 2px solid var(--gold); }
+    .mli-title { font-size: 0.86rem; font-weight: 500; color: var(--text); }
+    .mli-sub   { font-size: 0.74rem; color: var(--text-muted); }
+    .mli-count { font-size: 0.68rem; font-weight: 600; color: var(--gold); margin-top: 2px; opacity: 0.8; }
+
+    .candidates-panel {
+      background: var(--surface); border-radius: 14px;
+      border: 1px solid var(--border); overflow: hidden;
+    }
+    .cp-header {
+      padding: 16px 22px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px;
+    }
+    .cp-header h3 { font-family: var(--f-display); font-size: 1.1rem; font-weight: 400; color: var(--text); }
+    .cp-header-sub { font-size: 0.77rem; color: var(--text-muted); margin-top: 2px; }
+
+    .gen-btn {
+      background: var(--gold-dim); border: 1px solid var(--gold-border);
+      color: var(--gold); font-family: var(--f-body);
+      font-size: 0.73rem; font-weight: 500; letter-spacing: 0.07em;
+      text-transform: uppercase; border-radius: 8px; padding: 8px 18px;
+      cursor: pointer; transition: all 0.2s;
+      display: flex; align-items: center; gap: 7px;
+    }
+    .gen-btn:hover { background: rgba(201,169,110,0.16); color: var(--gold-bright); }
+    .gen-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+    .cand-table { width: 100%; border-collapse: collapse; }
+    .cand-table th {
+      padding: 10px 18px; text-align: left;
+      font-size: 0.65rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.09em; color: var(--text-muted);
+      background: var(--surface2); border-bottom: 1px solid var(--border);
+    }
+    .cand-table td {
+      padding: 14px 18px; border-bottom: 1px solid var(--border);
+      font-size: 0.84rem; color: var(--text); vertical-align: middle;
+    }
+    .cand-table tr:last-child td { border-bottom: none; }
+    .cand-table tr:hover td { background: rgba(255,255,255,0.015); }
+
+    .score-bar { display: flex; align-items: center; gap: 9px; }
+    .bar-track { flex: 1; height: 3px; background: var(--border-mid); border-radius: 2px; overflow: hidden; max-width: 70px; }
+    .bar-fill  { height: 100%; border-radius: 2px; transition: width 0.5s ease; }
+    .score-txt { font-family: var(--f-mono); font-size: 0.76rem; font-weight: 500; min-width: 26px; }
+
+    .status-select {
+      background: var(--surface2); border: 1px solid var(--border-mid);
+      border-radius: 6px; padding: 5px 10px; font-family: var(--f-body);
+      font-size: 0.76rem; color: var(--text-mid);
+      cursor: pointer; outline: none; transition: border-color 0.2s;
+    }
+    .status-select:focus { border-color: var(--gold-border); }
+
+    .expand-btn {
+      background: none; border: none; cursor: pointer;
+      color: var(--text-muted); font-size: 0.74rem; font-family: var(--f-body);
+      padding: 3px 8px; border-radius: 5px; transition: all 0.2s;
+    }
+    .expand-btn:hover { color: var(--gold); background: var(--gold-dim); }
+
+    .synth-row { display: none; }
+    .synth-row.open { display: table-row; }
+    .synth-row td {
+      padding: 0 18px 16px 42px; font-size: 0.82rem;
+      color: var(--text-muted); line-height: 1.68;
+      background: var(--surface2);
+    }
+
+    /* ── MODAL ── */
+    .synthesis-modal {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.75);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      z-index: 999; align-items: center; justify-content: center; padding: 24px;
+    }
+    .synthesis-modal.open { display: flex; }
+
+    .syn-box {
+      background: var(--surface); border-radius: 20px;
+      border: 1px solid var(--border-mid);
+      max-width: 680px; width: 100%; max-height: 85vh; overflow-y: auto;
+      box-shadow: var(--shadow-lg); animation: cardReveal 0.3s ease;
+    }
+    .syn-head {
+      padding: 24px 28px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .syn-head h3 { font-family: var(--f-display); font-size: 1.2rem; font-weight: 400; color: var(--text); }
+    .syn-close {
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 7px; width: 32px; height: 32px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; color: var(--text-muted); font-size: 1rem;
+      transition: all 0.2s;
+    }
+    .syn-close:hover { color: var(--text); border-color: var(--border-mid); }
+
+    .syn-body { padding: 24px 28px; }
+    .syn-loading { display: flex; align-items: center; gap: 14px; color: var(--text-muted); font-size: 0.86rem; }
+    .syn-body pre { font-family: var(--f-body); white-space: pre-wrap; font-size: 0.87rem; line-height: 1.78; color: var(--text-mid); }
+    .syn-actions { padding: 18px 28px; border-top: 1px solid var(--border); display: flex; gap: 10px; }
+
+    .copy-btn {
+      background: var(--gold-dim); border: 1px solid var(--gold-border);
+      border-radius: 8px; padding: 9px 20px; font-family: var(--f-body);
+      font-size: 0.8rem; font-weight: 500; color: var(--gold);
+      cursor: pointer; transition: all 0.2s;
+    }
+    .copy-btn:hover { background: rgba(201,169,110,0.16); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--surface); border-top: 1px solid var(--border);
+      color: var(--text-muted); text-align: center;
+      padding: 24px; font-size: 0.72rem; letter-spacing: 0.04em;
+    }
+    footer strong { color: var(--text-mid); }
+
+    /* ── UTILS ── */
+    .empty-state { text-align: center; padding: 56px 24px; color: var(--text-muted); }
+    .empty-state .e-icon { font-size: 2rem; margin-bottom: 14px; opacity: 0.4; }
+    .empty-state p { font-size: 0.86rem; }
+
+    .rgpd-notice {
+      margin-top: 20px;
+      background: rgba(96,165,250,0.05); border: 1px solid rgba(96,165,250,0.12);
+      border-radius: 10px; padding: 14px 18px;
+      font-size: 0.76rem; color: var(--text-muted); line-height: 1.65;
+    }
+
+    @media (max-width: 768px) {
+      header { padding: 0 20px; }
+      .missions-hero, .missions-main { padding-left: 20px; padding-right: 20px; }
+      .cand-wrap, .dash-wrap { padding-left: 20px; padding-right: 20px; }
+      .cfg-panel { padding-left: 20px; padding-right: 20px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .kpi-row { grid-template-columns: 1fr 1fr; }
+      .dash-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo" onclick="showView('missions')">
+    <div class="logo-monogram">MF</div>
+    <div class="logo-text">
+      <span class="logo-name">Marie Fontaine</span>
+      <span class="logo-sub">Cabinet RH</span>
+    </div>
+  </div>
+  <div class="header-nav">
+    <button class="nav-btn active" id="nav-missions" onclick="showView('missions')">Missions</button>
+    <button class="admin-btn" onclick="showView('dashboard')">Espace Admin</button>
+  </div>
+</header>
+
+
+<!-- VUE 1 — MISSIONS -->
+<div class="view active" id="view-missions">
+  <div class="missions-hero">
+    <div class="hero-inner">
+      <div class="hero-eyebrow">Cabinet de recrutement indépendant</div>
+      <h1 class="hero-title">
+        Missions<br><em>en cours</em>
+      </h1>
+      <p class="hero-sub">Retrouvez nos postes ouverts et postulez directement en ligne. Retour sous 48h garanti.</p>
+      <div class="hero-chips">
+        <span class="chip">PME &amp; ETI</span>
+        <span class="chip">France</span>
+        <span class="chip">RH &amp; Management</span>
+      </div>
+    </div>
+    <div class="hero-watermark">RH</div>
+  </div>
+
+  <div class="missions-main">
+    <div class="filter-bar" id="filterBar">
+      <button class="filter-btn on" onclick="filterMissions('all', this)">Toutes</button>
+      <button class="filter-btn" onclick="filterMissions('CDI', this)">CDI</button>
+      <button class="filter-btn" onclick="filterMissions('CDD', this)">CDD</button>
+      <button class="filter-btn" onclick="filterMissions('Freelance', this)">Freelance</button>
+    </div>
+    <div class="missions-grid" id="missionsGrid">
+      <div class="empty-state"><div class="e-icon">⏳</div><p>Chargement des missions...</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- VUE 2 — CANDIDATURE -->
+<div class="view" id="view-candidature">
+  <div class="cand-wrap">
+    <button class="back-btn" onclick="showView('missions')">← Retour aux missions</button>
+
+    <div class="cand-header" id="candHeader">
+      <div class="cand-header-icon" id="candIcon">🎯</div>
+      <div>
+        <div class="cand-header-title" id="candTitle">Postuler</div>
+        <div class="cand-header-sub" id="candSub">Remplissez le formulaire ci-dessous</div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <div class="form-card-title">Votre candidature</div>
+      <div class="form-card-sub">Champs * obligatoires · Retour sous 48h</div>
+
+      <div id="formErrorBox" style="background:var(--red-dim);border:1px solid rgba(248,113,113,0.25);border-radius:8px;padding:12px 16px;color:var(--red);font-size:0.84rem;margin-bottom:18px;display:none;"></div>
+
+      <form id="candForm">
+        <div class="form-grid">
+          <div class="fg">
+            <label for="fPrenom">Prénom <span>*</span></label>
+            <input type="text" id="fPrenom" required placeholder="Sophie">
+          </div>
+          <div class="fg">
+            <label for="fNom">Nom <span>*</span></label>
+            <input type="text" id="fNom" required placeholder="Dupont">
+          </div>
+          <div class="fg">
+            <label for="fEmail">Email <span>*</span></label>
+            <input type="email" id="fEmail" required placeholder="sophie@email.com">
+          </div>
+          <div class="fg">
+            <label for="fTel">Téléphone</label>
+            <input type="tel" id="fTel" placeholder="06 12 34 56 78">
+          </div>
+          <div class="fg">
+            <label for="fExp">Années d'expérience <span>*</span></label>
+            <select id="fExp" required>
+              <option value="">Sélectionner...</option>
+              <option>Moins de 2 ans</option>
+              <option>2 à 5 ans</option>
+              <option>5 à 10 ans</option>
+              <option>Plus de 10 ans</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label for="fDispo">Disponibilité</label>
+            <select id="fDispo">
+              <option value="">Sélectionner...</option>
+              <option>Immédiate</option>
+              <option>1 mois</option>
+              <option>2 à 3 mois</option>
+              <option>Plus de 3 mois</option>
+            </select>
+          </div>
+          <div class="fg full">
+            <label for="fCV">Résumé de parcours <span>*</span></label>
+            <textarea id="fCV" required placeholder="Formations, postes occupés, secteurs, compétences clés, réalisations..."></textarea>
+          </div>
+          <div class="fg full">
+            <label for="fMotiv">Motivation pour ce poste</label>
+            <textarea id="fMotiv" style="min-height:90px;" placeholder="Pourquoi ce poste vous attire-t-il ? Qu'apporteriez-vous ?"></textarea>
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitCandBtn">
+          <span id="submitBtnTxt">Envoyer ma candidature</span>
+          <span id="submitBtnIco">→</span>
+        </button>
+      </form>
+    </div>
+
+    <div class="result-block" id="resultBlock">
+      <div class="rb-head">
+        <div>
+          <h3 id="rbName">—</h3>
+          <p id="rbPoste">—</p>
+        </div>
+        <div class="score-circle">
+          <div class="score-num" id="rbScore">—</div>
+          <div class="score-lbl">Score</div>
+        </div>
+      </div>
+      <div class="rb-body">
+        <div class="rb-section"><h4>Statut</h4><span class="st-pill" id="rbStatut">—</span></div>
+        <div class="rb-section"><h4>Synthèse IA</h4><p id="rbSynth">—</p></div>
+        <div class="rb-section"><h4>Points identifiés</h4><div class="pt-list" id="rbPoints"></div></div>
+      </div>
+      <div class="rb-foot">
+        <span id="rbTs">—</span>
+        <button class="btn-sec" onclick="resetCandidature()">Nouvelle candidature</button>
+      </div>
+    </div>
+
+    <div class="rgpd-notice">
+      🛡 <strong>RGPD :</strong> Données collectées aux seules fins de traitement de candidature, hébergées sur Airtable (EU), conservées 2 ans. Droit d'accès/rectification/suppression : <strong>rgpd@marie-fontaine-rh.fr</strong>
+    </div>
+  </div>
+</div>
+
+<!-- VUE 3 — DASHBOARD -->
+<div class="view" id="view-dashboard">
+
+  <div id="loginScreen" class="login-wrap">
+    <div class="login-card">
+      <div class="login-icon">🔐</div>
+      <h2>Espace Admin</h2>
+      <p>Accès réservé. Entrez votre mot de passe pour accéder au dashboard de pilotage.</p>
+      <div class="fg">
+        <label for="pwInput">Mot de passe</label>
+        <input type="password" id="pwInput" placeholder="••••••••" autocomplete="current-password">
+        <div class="pw-error" id="pwError">Mot de passe incorrect. (démo : <strong>marie2026</strong>)</div>
+      </div>
+      <button class="submit-btn" style="margin-top:20px;" onclick="tryLogin()">Accéder au dashboard</button>
+      <div style="font-size:0.72rem;color:var(--text-muted);margin-top:14px;text-align:center;">
+        Démo : <code style="color:var(--gold);font-family:var(--f-mono);">marie2026</code>
+      </div>
+    </div>
+  </div>
+
+  <div id="dashScreen" style="display:none;">
+    <div class="dash-wrap">
+      <div class="dash-topbar">
+        <div>
+          <h2>Dashboard</h2>
+          <div class="dash-topbar-sub">Bienvenue Marie — <span id="dashDate"></span></div>
+        </div>
+        <div class="dash-topbar-actions">
+          <button class="btn-sec" onclick="refreshDashData()">↻ Actualiser</button>
+          <button class="btn-sec" onclick="logout()">Déconnexion</button>
+        </div>
+      </div>
+
+      <div class="kpi-row" id="kpiRow">
+        <div class="kpi"><div class="kpi-val" id="kpiMissions">—</div><div class="kpi-lbl">Missions actives</div></div>
+        <div class="kpi"><div class="kpi-val" id="kpiCandidats">—</div><div class="kpi-lbl">Candidatures totales</div></div>
+        <div class="kpi"><div class="kpi-val" id="kpiShortlist">—</div><div class="kpi-lbl">Shortlistés</div><div class="kpi-sub" id="kpiShortlistRate">— %</div></div>
+        <div class="kpi"><div class="kpi-val" id="kpiScore">—</div><div class="kpi-lbl">Score moyen IA</div></div>
+      </div>
+
+      <div class="dash-grid">
+        <div class="missions-list-panel">
+          <div class="panel-title">Missions</div>
+          <div id="dashMissionsList"></div>
+        </div>
+
+        <div class="candidates-panel">
+          <div class="cp-header">
+            <div>
+              <h3 id="cpTitle">Sélectionnez une mission</h3>
+              <div class="cp-header-sub" id="cpSub">—</div>
+            </div>
+            <button class="gen-btn" id="genBtn" onclick="generateSynthesis()" disabled>
+              <span id="genBtnTxt">✦ Synthèse IA</span>
+            </button>
+          </div>
+          <div id="candidatesTableWrap">
+            <div class="empty-state"><div class="e-icon">👈</div><p>Choisissez une mission pour voir les candidats</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL SYNTHÈSE -->
+<div class="synthesis-modal" id="synModal">
+  <div class="syn-box">
+    <div class="syn-head">
+      <h3 id="synTitle">Synthèse IA — Mission</h3>
+      <button class="syn-close" onclick="closeSynthesis()">✕</button>
+    </div>
+    <div class="syn-body">
+      <div class="syn-loading" id="synLoading">
+        <div class="spinner"></div>
+        Claude analyse les profils et génère la synthèse...
+      </div>
+      <pre id="synContent" style="display:none;"></pre>
+    </div>
+    <div class="syn-actions" id="synActions" style="display:none;">
+      <button class="copy-btn" onclick="copySynthesis()">📋 Copier</button>
+      <button class="btn-sec" onclick="closeSynthesis()">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<!-- Config keys — set via Vercel env vars in production, or JS console in dev -->
+<input type="hidden" id="cfgAI" value="">
+<input type="hidden" id="cfgWebhook" value="">
+<input type="hidden" id="cfgAirtable" value="">
+<input type="hidden" id="cfgBase" value="">
+
+<footer>
+  <strong>Marie Fontaine RH</strong> · Cabinet de recrutement indépendant
+</footer>
+
+<script>
+'use strict';
+
+const cfg = () => ({
+  ai:       document.getElementById('cfgAI').value.trim(),
+  webhook:  document.getElementById('cfgWebhook').value.trim(),
+  at_token: document.getElementById('cfgAirtable').value.trim(),
+  at_base:  document.getElementById('cfgBase').value.trim(),
+});
+
+const MOCK_MISSIONS = [
+  {
+    id: 'm1', titre: 'Responsable RH', client: 'Groupe Solaris (150 pers.)',
+    type: 'CDI', lieu: 'Lyon (hybride)', secteur: 'Industrie',
+    icon: '🏭', iconBg: 'rgba(96,165,250,0.10)',
+    desc: 'Vous pilotez l\'ensemble de la fonction RH : recrutement, formation, paie, relations sociales. Poste stratégique avec report direct au DG.',
+    competences: ['Gestion paie', 'Relations sociales', 'Recrutement', 'SIRH'],
+    remuneration: '45–52K€', ouvert: true, nb_candidats: 3
+  },
+  {
+    id: 'm2', titre: 'HRBP Régional', client: 'RetailNow (300 pers.)',
+    type: 'CDI', lieu: 'Paris + déplacements', secteur: 'Distribution',
+    icon: '🛍', iconBg: 'rgba(251,191,36,0.10)',
+    desc: 'Interlocuteur RH de proximité pour 4 directeurs régionaux. Accompagnement managérial, gestion des IRP, pilotage des campagnes de recrutement.',
+    competences: ['HRBP', 'IRP', 'Accompagnement managérial', 'Mobilité'],
+    remuneration: '48–55K€', ouvert: true, nb_candidats: 2
+  },
+  {
+    id: 'm3', titre: 'Chargé(e) de recrutement', client: 'TechStart SAS',
+    type: 'CDD', lieu: 'Remote 100%', secteur: 'Tech / SaaS',
+    icon: '💻', iconBg: 'rgba(52,211,153,0.10)',
+    desc: 'Mission 6 mois renouvelable. Recrutement de profils tech (dev, data, product). Sourcing LinkedIn, ATS, coordination avec les hiring managers.',
+    competences: ['Sourcing', 'ATS', 'Profils tech', 'LinkedIn Recruiter'],
+    remuneration: '35–40K€', ouvert: true, nb_candidats: 4
+  },
+  {
+    id: 'm4', titre: 'DRH Transitoire', client: 'Confidentiel (ETI)',
+    type: 'Freelance', lieu: 'Bordeaux / hybride', secteur: 'Agroalimentaire',
+    icon: '🌾', iconBg: 'rgba(248,113,113,0.10)',
+    desc: 'Mission 3 à 6 mois pour piloter la réorganisation de la fonction RH dans le cadre d\'une croissance externe. Profil confirmé requis.',
+    competences: ['Management de transition', 'Restructuration', 'GPEC', 'Fusion-acquisition'],
+    remuneration: '700–900€/j', ouvert: true, nb_candidats: 1
+  },
+];
+
+const MOCK_CANDIDATS = {
+  m1: [
+    { id:'c1', prenom:'Sophie', nom:'Dupont', email:'sophie@email.com', exp:'5 à 10 ans', score:84, statut:'À rencontrer', synth:'Parcours solide en RH généraliste avec une forte composante relations sociales. Expérience en PME industrielle très pertinente. Point de vigilance sur la gestion de paie complexe.', points:[{t:'ok',tx:'5 ans RH généraliste PME'},{t:'ok',tx:'Expérience IRP et NAO'},{t:'warn',tx:'Paie externalisée jusqu\'ici'}] },
+    { id:'c2', prenom:'Marc', nom:'Lefebvre', email:'marc@email.com', exp:'Plus de 10 ans', score:71, statut:'Profil intéressant', synth:'Profil expérimenté mais orienté grand groupe. L\'adaptation à une PME de 150 personnes mérite d\'être explorée lors d\'un entretien.', points:[{t:'ok',tx:'DRH 10+ ans grands groupes'},{t:'warn',tx:'Peu d\'expérience PME'},{t:'ok',tx:'Très bonne maîtrise paie'}] },
+    { id:'c3', prenom:'Amira', nom:'Benali', email:'amira@email.com', exp:'2 à 5 ans', score:52, statut:'Hors cible', synth:'Profil junior pour ce niveau de responsabilité. À recontacter dans 2–3 ans ou pour un poste RRH.', points:[{t:'warn',tx:'3 ans d\'expérience RH'},{t:'bad',tx:'Pas de gestion relations sociales'},{t:'ok',tx:'Bonne maîtrise SIRH'}] },
+  ],
+  m2: [
+    { id:'c4', prenom:'Thomas', nom:'Renard', email:'thomas@email.com', exp:'5 à 10 ans', score:78, statut:'À rencontrer', synth:'Expérience HRBP en distribution confirmée. A géré des équipes terrain importantes. Mobilité à valider.', points:[{t:'ok',tx:'HRBP distribution 6 ans'},{t:'ok',tx:'Expérience IRP et accord collectif'},{t:'warn',tx:'Mobilité à confirmer'}] },
+    { id:'c5', prenom:'Léa', nom:'Martin', email:'lea@email.com', exp:'2 à 5 ans', score:63, statut:'Profil intéressant', synth:'Profil en progression, bien formé. Manque encore de séniorité pour une couverture de 4 régions en autonomie totale.', points:[{t:'ok',tx:'Formation RH solide'},{t:'warn',tx:'Séniorité insuffisante pour 4 régions'},{t:'ok',tx:'Bon accompagnement managérial'}] },
+  ],
+  m3: [
+    { id:'c6', prenom:'Julie', nom:'Moreau', email:'julie@email.com', exp:'2 à 5 ans', score:88, statut:'À rencontrer', synth:'Excellente adéquation. Recrutement tech en full remote, maîtrise des outils (LinkedIn, Greenhouse). Très bonne communication avec les profils IT.', points:[{t:'ok',tx:'Recrutement tech 4 ans'},{t:'ok',tx:'Maîtrise Greenhouse + LinkedIn'},{t:'ok',tx:'Full remote validé'}] },
+    { id:'c7', prenom:'Kevin', nom:'Petit', email:'kevin@email.com', exp:'Moins de 2 ans', score:44, statut:'Hors cible', synth:'Profil trop junior pour une mission en autonomie. Pas d\'expérience ATS ni de recrutement tech spécifiquement.', points:[{t:'bad',tx:'Pas d\'expérience ATS'},{t:'bad',tx:'Recrutement non-tech uniquement'},{t:'warn',tx:'Bon potentiel à terme'}] },
+    { id:'c8', prenom:'Nadia', nom:'Kaci', email:'nadia@email.com', exp:'5 à 10 ans', score:82, statut:'À rencontrer', synth:'Profil très complet. Expérience en cabinet + interne. Bonne culture tech et sourcing créatif.', points:[{t:'ok',tx:'Cabinet + interne : vision équilibrée'},{t:'ok',tx:'Sourcing GitHub/Stack Overflow'},{t:'ok',tx:'Anglais courant'}] },
+    { id:'c9', prenom:'Antoine', nom:'Simon', email:'antoine@email.com', exp:'2 à 5 ans', score:67, statut:'Profil intéressant', synth:'Bonne base, profil "tech recruiter" en construction. Moins d\'autonomie sur les outils avancés.', points:[{t:'ok',tx:'Bon sourcing LinkedIn'},{t:'warn',tx:'ATS à approfondir'},{t:'ok',tx:'Soft skills très bien'}] },
+  ],
+  m4: [
+    { id:'c10', prenom:'Isabelle', nom:'Durand', email:'isabelle@email.com', exp:'Plus de 10 ans', score:91, statut:'À rencontrer', synth:'Profil exceptionnel de DRH de transition. Deux missions similaires réussies dans l\'agroalimentaire. Disponible immédiatement.', points:[{t:'ok',tx:'DRH transition agroalimentaire ×2'},{t:'ok',tx:'Gestion fusion-acquisition'},{t:'ok',tx:'Disponible immédiatement'}] },
+  ],
+};
+
+let state = {
+  currentMissionId: null,
+  currentPostulerMission: null,
+  isLoggedIn: false,
+  missions: [...MOCK_MISSIONS],
+  candidats: JSON.parse(JSON.stringify(MOCK_CANDIDATS)),
+  filterType: 'all',
+};
+
+function showView(v) {
+  document.querySelectorAll('.view').forEach(el => el.classList.remove('active'));
+  document.getElementById('view-' + v).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  const nb = document.getElementById('nav-' + v);
+  if (nb) nb.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (v === 'missions') renderMissions();
+  if (v === 'dashboard') initDashboard();
+}
+
+function filterMissions(type, btn) {
+  state.filterType = type;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  renderMissions();
+}
+
+function renderMissions() {
+  const grid = document.getElementById('missionsGrid');
+  const filtered = state.missions.filter(m => state.filterType === 'all' || m.type === state.filterType);
+  if (!filtered.length) {
+    grid.innerHTML = '<div class="empty-state"><div class="e-icon">🔍</div><p>Aucune mission pour ce filtre.</p></div>';
+    return;
+  }
+  grid.innerHTML = filtered.map(m => `
+    <div class="mission-card" data-id="${m.id}">
+      <div class="mission-header">
+        <div class="mission-icon" style="background:${m.iconBg}">${m.icon}</div>
+        <div>
+          <div class="mission-title">${m.titre}</div>
+          <div class="mission-client">${m.client}</div>
+        </div>
+      </div>
+      <div class="mission-tags">
+        <span class="tag ${m.type === 'CDI' ? 'tag-cdi' : m.type === 'CDD' ? 'tag-cdd' : 'tag-free'}">${m.type}</span>
+        <span class="tag tag-sec">${m.secteur}</span>
+      </div>
+      <div class="mission-desc">${m.desc}</div>
+      <div class="mission-meta">
+        <div class="meta-item">📍 ${m.lieu}</div>
+        <div class="meta-item">💰 ${m.remuneration}</div>
+      </div>
+      <div class="mission-skills">
+        ${m.competences.map(c => `<span class="skill-tag">${c}</span>`).join('')}
+      </div>
+      <div class="mission-footer">
+        <span class="candidats-count">${m.nb_candidats} candidature${m.nb_candidats > 1 ? 's' : ''}</span>
+        <button class="postuler-btn" onclick="openCandidature('${m.id}')">Postuler →</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openCandidature(missionId) {
+  const m = state.missions.find(x => x.id === missionId);
+  if (!m) return;
+  state.currentPostulerMission = m;
+  document.getElementById('candTitle').textContent = m.titre + ' — ' + m.client;
+  document.getElementById('candSub').textContent = m.type + ' · ' + m.lieu + ' · ' + m.remuneration;
+  document.getElementById('candIcon').textContent = m.icon;
+  document.getElementById('candIcon').style.background = m.iconBg;
+  document.getElementById('candForm').reset();
+  document.getElementById('candForm').style.display = 'block';
+  document.getElementById('resultBlock').classList.remove('show');
+  showView('candidature');
+}
+
+document.getElementById('candForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const c = cfg();
+  const m = state.currentPostulerMission;
+
+  const data = {
+    prenom:     document.getElementById('fPrenom').value.trim(),
+    nom:        document.getElementById('fNom').value.trim(),
+    email:      document.getElementById('fEmail').value.trim(),
+    telephone:  document.getElementById('fTel').value.trim(),
+    poste:      m ? m.titre : 'Non précisé',
+    mission_id: m ? m.id : '',
+    experience: document.getElementById('fExp').value,
+    dispo:      document.getElementById('fDispo').value,
+    cv:         document.getElementById('fCV').value.trim(),
+    motivation: document.getElementById('fMotiv').value.trim(),
+    timestamp:  new Date().toLocaleString('fr-FR'),
+  };
+
+  const btn = document.getElementById('submitCandBtn');
+  btn.disabled = true;
+  document.getElementById('submitBtnTxt').textContent = 'Analyse en cours...';
+  document.getElementById('submitBtnIco').innerHTML = '<div class="spinner"></div>';
+
+  let analyse = null;
+
+  if (c.ai) {
+    try {
+      const r = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-api-key': c.ai, 'anthropic-version': '2023-06-01' },
+        body: JSON.stringify({
+          model: 'claude-haiku-4-5-20251001', max_tokens: 600,
+          messages: [{ role: 'user', content: `Tu es un assistant RH expert. Analyse cette candidature pour le poste "${data.poste}".
+Réponds UNIQUEMENT en JSON valide, sans markdown.
+Candidat : ${data.prenom} ${data.nom}
+Expérience : ${data.experience}
+Parcours : ${data.cv}
+Motivation : ${data.motivation || 'Non renseignée'}
+JSON attendu :
+{"score":<0-100>,"statut":"À rencontrer"|"Profil intéressant"|"Hors cible","synthese":"<2-3 phrases>","points":[{"t":"ok"|"warn"|"bad","tx":"<texte>"},{"t":"ok"|"warn"|"bad","tx":"<texte>"},{"t":"ok"|"warn"|"bad","tx":"<texte>"}]}` }]
+        })
+      });
+      if (r.ok) {
+        const d = await r.json();
+        analyse = JSON.parse(d.content[0].text.trim());
+      }
+    } catch(err) { console.warn('IA indispo, simulation', err.message); }
+  }
+
+  if (!analyse) {
+    const base = data.experience.includes('10') ? 82 : data.experience.includes('5') ? 74 : data.experience.includes('2') ? 61 : 45;
+    const s = Math.min(99, Math.max(20, base + Math.floor(Math.random()*10)-4));
+    analyse = {
+      score: s,
+      statut: s >= 75 ? 'À rencontrer' : s >= 55 ? 'Profil intéressant' : 'Hors cible',
+      synthese: `Candidature pour ${data.poste} bien reçue. Profil avec ${data.experience} d'expérience analysé. Marie Fontaine vous contactera sous 48h.`,
+      points: [
+        { t: 'ok',  tx: `Expérience : ${data.experience}` },
+        { t: s >= 65 ? 'ok' : 'warn', tx: `Adéquation poste : ${s >= 65 ? 'bonne' : 'à évaluer'}` },
+        { t: data.motivation ? 'ok' : 'warn', tx: data.motivation ? 'Motivation détaillée' : 'Motivation non renseignée' }
+      ]
+    };
+  }
+
+  if (c.webhook) {
+    try {
+      await fetch(c.webhook, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...data, score: analyse.score, statut: analyse.statut, synthese: analyse.synthese }) });
+    } catch(err) { console.warn('Webhook indispo', err.message); }
+  }
+
+  const newCand = { id: 'c_' + Date.now(), prenom: data.prenom, nom: data.nom, email: data.email, exp: data.experience, score: analyse.score, statut: analyse.statut, synth: analyse.synthese, points: analyse.points };
+  if (m && state.candidats[m.id]) state.candidats[m.id].unshift(newCand);
+  else if (m) state.candidats[m.id] = [newCand];
+  if (m) { const mObj = state.missions.find(x => x.id === m.id); if (mObj) mObj.nb_candidats++; }
+
+  document.getElementById('rbName').textContent = data.prenom + ' ' + data.nom;
+  document.getElementById('rbPoste').textContent = 'Poste : ' + data.poste;
+  document.getElementById('rbScore').textContent = analyse.score + '/100';
+  const pill = document.getElementById('rbStatut');
+  pill.textContent = analyse.statut;
+  pill.className = 'st-pill ' + (analyse.statut === 'À rencontrer' ? 'st-go' : analyse.statut === 'Profil intéressant' ? 'st-maybe' : 'st-no');
+  document.getElementById('rbSynth').textContent = analyse.synthese;
+  const icons = { ok:'✓', warn:'⚠', bad:'✕' };
+  const cls   = { ok:'pt-ok', warn:'pt-warn', bad:'pt-bad' };
+  document.getElementById('rbPoints').innerHTML = analyse.points.map(p => `<div class="pt"><span class="${cls[p.t]}">${icons[p.t]}</span><span>${p.tx}</span></div>`).join('');
+  document.getElementById('rbTs').textContent = 'Analysé le ' + new Date().toLocaleString('fr-FR');
+  document.getElementById('resultBlock').classList.add('show');
+  document.getElementById('candForm').style.display = 'none';
+  document.getElementById('resultBlock').scrollIntoView({ behavior:'smooth', block:'start' });
+
+  btn.disabled = false;
+  document.getElementById('submitBtnTxt').textContent = 'Envoyer ma candidature';
+  document.getElementById('submitBtnIco').textContent = '→';
+});
+
+function resetCandidature() {
+  document.getElementById('candForm').reset();
+  document.getElementById('candForm').style.display = 'block';
+  document.getElementById('resultBlock').classList.remove('show');
+  window.scrollTo({ top:0, behavior:'smooth' });
+}
+
+const DASHBOARD_PW = 'marie2026';
+
+function tryLogin() {
+  const pw = document.getElementById('pwInput').value;
+  if (pw === DASHBOARD_PW) {
+    state.isLoggedIn = true;
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('dashScreen').style.display = 'block';
+    refreshDashData();
+  } else {
+    document.getElementById('pwError').style.display = 'block';
+  }
+}
+
+document.getElementById('pwInput').addEventListener('keydown', e => { if (e.key === 'Enter') tryLogin(); });
+
+function logout() {
+  state.isLoggedIn = false;
+  document.getElementById('pwInput').value = '';
+  document.getElementById('pwError').style.display = 'none';
+  document.getElementById('loginScreen').style.display = 'flex';
+  document.getElementById('dashScreen').style.display = 'none';
+}
+
+function initDashboard() {
+  if (!state.isLoggedIn) {
+    document.getElementById('loginScreen').style.display = 'flex';
+    document.getElementById('dashScreen').style.display = 'none';
+  }
+}
+
+function animateCount(el, target) {
+  const dur = 600, start = performance.now();
+  const from = parseInt(el.textContent) || 0;
+  function step(now) {
+    const p = Math.min((now - start) / dur, 1);
+    const ease = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.round(from + (target - from) * ease);
+    if (p < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+function refreshDashData() {
+  document.getElementById('dashDate').textContent = new Date().toLocaleDateString('fr-FR', { weekday:'long', day:'numeric', month:'long' });
+
+  const allCands = Object.values(state.candidats).flat();
+  const shortlisted = allCands.filter(c => c.statut === 'À rencontrer');
+  const avgScore = allCands.length ? Math.round(allCands.reduce((s,c) => s + c.score, 0) / allCands.length) : 0;
+
+  animateCount(document.getElementById('kpiMissions'),  state.missions.length);
+  animateCount(document.getElementById('kpiCandidats'), allCands.length);
+  animateCount(document.getElementById('kpiShortlist'), shortlisted.length);
+  animateCount(document.getElementById('kpiScore'),     avgScore || 0);
+  document.getElementById('kpiShortlistRate').textContent = allCands.length ? Math.round(shortlisted.length/allCands.length*100) + ' %' : '— %';
+
+  const list = document.getElementById('dashMissionsList');
+  list.innerHTML = state.missions.map(m => {
+    const cands = state.candidats[m.id] || [];
+    return `<div class="mission-list-item ${state.currentMissionId === m.id ? 'sel' : ''}" onclick="selectMission('${m.id}')">
+      <div class="mli-title">${m.icon} ${m.titre}</div>
+      <div class="mli-sub">${m.client}</div>
+      <div class="mli-count">${cands.length} candidature${cands.length>1?'s':''}</div>
+    </div>`;
+  }).join('');
+
+  if (state.currentMissionId) selectMission(state.currentMissionId);
+}
+
+function selectMission(id) {
+  state.currentMissionId = id;
+  const m = state.missions.find(x => x.id === id);
+  const cands = state.candidats[id] || [];
+
+  document.querySelectorAll('.mission-list-item').forEach(el => el.classList.remove('sel'));
+  document.querySelectorAll('.mission-list-item').forEach(el => {
+    if (el.getAttribute('onclick') === `selectMission('${id}')`) el.classList.add('sel');
+  });
+
+  document.getElementById('cpTitle').textContent = m ? m.titre : '—';
+  document.getElementById('cpSub').textContent   = m ? `${m.client} · ${cands.length} candidature${cands.length>1?'s':''}` : '—';
+  document.getElementById('genBtn').disabled = cands.length === 0;
+
+  if (!cands.length) {
+    document.getElementById('candidatesTableWrap').innerHTML = '<div class="empty-state"><div class="e-icon">📭</div><p>Aucune candidature pour cette mission.</p></div>';
+    return;
+  }
+
+  const sorted = [...cands].sort((a,b) => b.score - a.score);
+  document.getElementById('candidatesTableWrap').innerHTML = `
+    <table class="cand-table">
+      <thead>
+        <tr>
+          <th>Candidat</th><th>Expérience</th><th>Score IA</th><th>Statut</th><th>Synthèse</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${sorted.map((c,i) => {
+          const barColor = c.score >= 75 ? '#16A34A' : c.score >= 55 ? '#D97706' : '#DC2626';
+          const statutOpts = ['À rencontrer','Profil intéressant','Hors cible'].map(s =>
+            `<option ${c.statut===s?'selected':''}>${s}</option>`
+          ).join('');
+          return `
+            <tr id="row-${c.id}">
+              <td><div style="font-weight:500;">${c.prenom} ${c.nom}</div><div style="font-size:0.74rem;color:var(--text-muted);margin-top:2px;">${c.email}</div></td>
+              <td style="font-size:0.82rem;color:var(--text-mid);">${c.exp}</td>
+              <td>
+                <div class="score-bar">
+                  <div class="bar-track"><div class="bar-fill" style="width:${c.score}%;background:${barColor};"></div></div>
+                  <span class="score-txt" style="color:${barColor};">${c.score}</span>
+                </div>
+              </td>
+              <td><select class="status-select" onchange="updateStatut('${id}','${c.id}',this.value)">${statutOpts}</select></td>
+              <td><button class="expand-btn" onclick="toggleSynth('synth-${c.id}', this)">+ voir</button></td>
+            </tr>
+            <tr class="synth-row" id="synth-${c.id}">
+              <td colspan="5">${c.synth}<br><br>
+                ${c.points.map(p => {
+                  const ico = p.t==='ok'?'✓':p.t==='warn'?'⚠':'✕';
+                  const col = p.t==='ok'?'var(--green)':p.t==='warn'?'var(--amber)':'var(--red)';
+                  return `<span style="color:${col};margin-right:10px;font-weight:600;">${ico}</span><span style="margin-right:16px;font-size:0.8rem;">${p.tx}</span>`;
+                }).join('')}
+              </td>
+            </tr>`;
+        }).join('')}
+      </tbody>
+    </table>`;
+}
+
+function toggleSynth(id, btn) {
+  const row = document.getElementById(id);
+  if (row.classList.toggle('open')) { btn.textContent = '− cacher'; }
+  else { btn.textContent = '+ voir'; }
+}
+
+function updateStatut(missionId, candId, newStatut) {
+  const cands = state.candidats[missionId];
+  if (!cands) return;
+  const c = cands.find(x => x.id === candId);
+  if (c) c.statut = newStatut;
+  refreshDashData();
+  selectMission(missionId);
+}
+
+async function generateSynthesis() {
+  const id = state.currentMissionId;
+  const m = state.missions.find(x => x.id === id);
+  const cands = state.candidats[id] || [];
+  const c = cfg();
+
+  document.getElementById('synTitle').textContent = 'Synthèse IA — ' + (m ? m.titre : 'Mission');
+  document.getElementById('synLoading').style.display = 'flex';
+  document.getElementById('synContent').style.display = 'none';
+  document.getElementById('synActions').style.display = 'none';
+  document.getElementById('synModal').classList.add('open');
+  document.getElementById('genBtn').disabled = true;
+  document.getElementById('genBtnTxt').textContent = 'Génération...';
+
+  const shortlisted = cands.filter(x => x.statut === 'À rencontrer').sort((a,b) => b.score - a.score);
+  const top = shortlisted.length ? shortlisted : cands.sort((a,b) => b.score - a.score).slice(0,3);
+
+  let synthText = '';
+
+  if (c.ai && top.length) {
+    try {
+      const profilsStr = top.map((c,i) => `\n${i+1}. ${c.prenom} ${c.nom} | Score : ${c.score}/100 | Expérience : ${c.exp}\n   Synthèse : ${c.synth}`).join('\n');
+      const r = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-api-key': c.ai, 'anthropic-version': '2023-06-01' },
+        body: JSON.stringify({
+          model: 'claude-haiku-4-5-20251001', max_tokens: 800,
+          messages: [{ role: 'user', content: `Tu es un consultant RH qui rédige une synthèse à envoyer à un client recruteur.\n\nMission : ${m ? m.titre + ' — ' + m.client : 'Non précisé'}\n${top.length} candidats shortlistés :${profilsStr}\n\nRédige une synthèse professionnelle en français de 200-250 mots maximum.\nTon : professionnel, direct, prêt à envoyer au client.` }]
+        })
+      });
+      if (r.ok) { const d = await r.json(); synthText = d.content[0].text.trim(); }
+    } catch(err) { console.warn('IA indispo', err.message); }
+  }
+
+  if (!synthText) {
+    const noms = top.map(c => `${c.prenom} ${c.nom} (${c.score}/100)`).join(', ');
+    synthText = `SYNTHÈSE — ${m ? m.titre.toUpperCase() : 'MISSION'}\n${new Date().toLocaleDateString('fr-FR')}\n\nSuite à l'analyse des candidatures reçues pour le poste de ${m ? m.titre : 'ce poste'} au sein de ${m ? m.client : 'votre entreprise'}, ${top.length} profil${top.length > 1 ? 's ont été identifiés' : ' a été identifié'} comme prioritaire${top.length > 1 ? 's' : ''} :\n\n` +
+      top.map((c,i) => `${i+1}. ${c.prenom} ${c.nom} — Score IA : ${c.score}/100\n   ${c.synth}`).join('\n\n') +
+      `\n\nRECOMMANDATION : Je vous propose d'organiser des entretiens avec ${noms}.\n\nCordialement,\nMarie Fontaine`;
+  }
+
+  document.getElementById('synLoading').style.display = 'none';
+  document.getElementById('synContent').style.display = 'block';
+  document.getElementById('synContent').textContent = synthText;
+  document.getElementById('synActions').style.display = 'flex';
+  document.getElementById('genBtn').disabled = false;
+  document.getElementById('genBtnTxt').textContent = '✦ Synthèse IA';
+}
+
+function closeSynthesis() { document.getElementById('synModal').classList.remove('open'); }
+
+function copySynthesis() {
+  const txt = document.getElementById('synContent').textContent;
+  navigator.clipboard.writeText(txt).then(() => {
+    const btn = document.querySelector('.copy-btn');
+    btn.textContent = '✓ Copié !';
+    setTimeout(() => btn.textContent = '📋 Copier', 2000);
+  });
+}
+
+renderMissions();
+</script>
+</body>
+</html>
