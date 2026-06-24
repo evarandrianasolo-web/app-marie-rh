@@ -60,11 +60,15 @@ MAKE_WEBHOOK_URL=https://hook.eu2.make.com/...
 
 ---
 
-## Tester en local
+## Test en local
 
-Ouvrir `index.html` dans un navigateur.  
-Le panneau de configuration (fond sombre) en haut de page permet de saisir les clés pour la démo.  
-**Sans clé** : l'app fonctionne en mode simulation (scores calculés automatiquement, pas d'appel API).
+1. Copier `config.example.js` en `config.js`
+2. Remplir `ANTHROPIC_API_KEY` et `MAKE_WEBHOOK_URL` dans `config.js`
+3. Ouvrir `index.html` dans le navigateur (ou **Live Server** dans VS Code)
+
+> `config.js` est dans `.gitignore` — **ne jamais le committer**.
+
+**Sans `config.js`** : l'app fonctionne en mode simulation (scores calculés automatiquement, pas d'appel API). Un 404 sur `config.js` dans la console est sans conséquence.
 
 **Mot de passe démo dashboard** : `marie2026`
 

@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Marie Fontaine RH — Recrutement & Missions</title>
+  <!-- Local : config.js définit les clés (gitignored). En prod Vercel, les valeurs viennent des Environment Variables. -->
+  <script src="config.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
@@ -870,6 +872,12 @@
 <input type="hidden" id="cfgWebhook" value="">
 <input type="hidden" id="cfgAirtable" value="">
 <input type="hidden" id="cfgBase" value="">
+
+<script>
+  // Hydrate les inputs cachés depuis config.js (local). cfg() les lit ensuite tel quel.
+  if (window.__ANTHROPIC_API_KEY__) document.getElementById('cfgAI').value = window.__ANTHROPIC_API_KEY__;
+  if (window.__MAKE_WEBHOOK_URL__)  document.getElementById('cfgWebhook').value = window.__MAKE_WEBHOOK_URL__;
+</script>
 
 <footer>
   <strong>Marie Fontaine RH</strong> · Cabinet de recrutement indépendant
